@@ -34,8 +34,10 @@ services:
         value: "5m"
       - key: PUBLISHER_HTTP_ENABLED
         value: "true"
+      # Set in Render from Infisical: vaultpay-v2-platform -> prod -> /formance-eu -> FORMANCE_PUBLISHER_TOPIC_MAPPING
+      # Format: *:https://isiro.api.vaultpay.io/api/v1/webhooks/formance?token=<FORMANCE_WEBHOOK_INGRESS_SECRET>
       - key: PUBLISHER_TOPIC_MAPPING
-        value: "*:https://hkdk.events/csfmmjqrvy1n8e"
+        sync: false
       - key: BIND
         value: "0.0.0.0:3068"
       - key: PORT
